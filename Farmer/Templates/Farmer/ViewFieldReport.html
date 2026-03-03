@@ -1,0 +1,35 @@
+<h1 align="center">Field Inspection Report</h1>
+
+<table border="2" align="center">
+
+<tr>
+<td>Farmer</td>
+<td>{{application.farmer.farmer_name}}</td>
+</tr>
+
+<tr>
+<td>Field Officer</td>
+<td>{{application.fieldofficer.fieldofficer_name}}</td>
+</tr>
+
+<tr>
+<td>Visit Date</td>
+<td>{{application.field_visit_date}}</td>
+</tr>
+
+
+
+<tr>
+<td>Insurance Recommended</td>
+<td>
+
+{% if application.insurance_recommended == 1 %}
+Yes
+{% else %}
+No
+{% endif %}
+
+</td>
+</tr>
+
+</table>

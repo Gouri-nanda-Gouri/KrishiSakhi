@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Crop</title>
+</head>
+
+<body>
+    <h1 align="center">View Crop</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>SLNo</td>
+            <td>Name</td>
+            <td>Details</td>
+            <td>Photo</td>
+            <td>Actions</td>
+        </tr>
+        {% for i in cropData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.crop_name}} </td>
+            <td>{{i.crop_details}}</td>
+            <td><img src="{{i.crop_photo.url}}" width="100" alt=""></td>
+            <td><a href="{% url 'Admin:addDocumentary' i.id %}">Add Documentary</a></td>
+        </tr> |
+
+    
+
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Admin:HomePage' %}">Home Page</a>
+
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+    

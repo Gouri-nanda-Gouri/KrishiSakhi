@@ -1,0 +1,74 @@
+{% extends 'Farmer/Header.html' %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0">
+        
+        <div class="card-header bg-success text-white text-center">
+            <h4>Subsidy Amount Details</h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered align-middle">
+
+                <tr>
+                    <th width="30%">Service Type</th>
+                    <td>
+                        {% if application.subsidy %}
+                            Subsidy
+                        {% elif application.certificate %}
+                            Certificate
+                        {% endif %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Service Name</th>
+                    <td>
+                        {% if application.subsidy %}
+                            {{ application.subsidy.subsidy_name }}
+                        {% elif application.certificate %}
+                            {{ application.certificate.certificate_name }}
+                        {% endif %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Application Date</th>
+                    <td>{{ application.application_date }}</td>
+                </tr>
+
+                <tr>
+                    <th>Approved Amount</th>
+                    <td>
+                        <span class="badge bg-success fs-6">
+                            ₹ {{ application.application_amount }}
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>
+                        {{ application.application_description }}
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <div class="card-footer text-center">
+            <a href="{% url 'Farmer:ViewApplications' %}" 
+               class="btn btn-outline-success">
+                ⬅ Back to Applications
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

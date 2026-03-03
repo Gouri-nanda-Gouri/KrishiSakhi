@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report</title>
+</head>
+<body>
+        <h2>Service Request Report</h2>
+
+{% if report %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Request Type</th>
+        <td>{{ request.requesttype.requesttype_name }}</td>
+    </tr>
+    <tr>
+        <th>Farmer Name</th>
+        <td>{{ request.farmer.farmer_name }}</td>
+    </tr>
+    <tr>
+        <th>Report Details</th>
+        <td>{{ report.report_details }}</td>
+    </tr>
+    <tr>
+        <th>Report Date</th>
+        <td>{{ report.report_date }}</td>
+    </tr>
+    <tr>
+        <th>Report File</th>
+        <td>
+            <a href="{{ report.report_file.url }}" target="_blank">
+                View Uploaded File
+            </a>
+        </td>
+    </tr>
+</table>
+{% else %}
+<p>No report available for this request.</p>
+{% endif %}
+</body>
+</html>

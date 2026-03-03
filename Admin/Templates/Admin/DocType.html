@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Type</title>
+</head>
+
+<body>
+    <h1 align="center">DOCUMENT TYPE</h1>
+    <form action="" method="post">
+    {% csrf_token %}
+    <table border="2" align="center"><tr>
+        <td>Document Type</td>
+        <td><input type="text" name="txt_name" value="{{editData.doctype_name}}" ></td>
+    </tr>
+    <tr>
+        <td colspan="2" align="center">
+            <input type="submit" value="Submit">
+        </td>
+        
+    </tr></table>
+    </form>
+
+    <table border="2"><tr>
+    <td>SLNo</td>
+    <td>Document Type</td>
+    <td>Actions</td>
+</tr>
+
+{% for i in docTypeData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.doctype_name}}</td>
+    <td>
+        <a href="{% url 'Admin:delDocType' i.id %}">Delete</a>
+        <a href="{% url 'Admin:editDocType' i.id %}">Edit</a>
+    </td>
+    
+        
+    
+    
+</tr>
+{% endfor %}
+   
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:DocType' %}"
+</script>
+{% endif %}
+
+
+    
+</body>
+</html>

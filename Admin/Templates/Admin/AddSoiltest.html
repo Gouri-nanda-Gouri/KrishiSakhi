@@ -1,0 +1,57 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Soil Test</title>
+    </head>
+    <body>
+        <h1 align="center">Add Soil Test</h1>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table border="2" align="center"  enctype="multipart/form-data"><tr>
+                <td>Soil Test Title</td>
+                <td><input type="text" name="txt_name" id=""></td>
+            </tr>
+            <tr>
+                <td>Soil Test Description</td>
+                <td><textarea name="txt_address" id=""></textarea></td>
+        
+            </tr>
+            
+            
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+                
+            </tr></table>
+    </form>
+
+    <br>
+    <br>
+
+    <table border="2"><tr>
+    <td>SLNO</td>
+    <td>Soil Test Title</td>
+    <td>Soil Test Description</td>
+   
+
+</tr>
+{% for i in soilData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.soiltest_title}}</td>
+    <td>{{i.soiltest_description}}</td>
+    
+{% endfor %}
+</table>   
+</body>
+</html>
+
+
+    
+    {% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:AddSoiltest' %}"
+</script>
+{% endif %}

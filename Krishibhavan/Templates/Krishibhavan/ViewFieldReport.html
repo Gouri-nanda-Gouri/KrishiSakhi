@@ -1,0 +1,47 @@
+<h1 align="center">Field Inspection Report</h1>
+
+<table border="2" align="center">
+
+<tr>
+<td>Farmer</td>
+<td>{{application.farmer.farmer_name}}</td>
+</tr>
+
+<tr>
+<td>Field Officer</td>
+<td>{{application.fieldofficer.fieldofficer_name}}</td>
+</tr>
+
+<tr>
+<td>Visit Date</td>
+<td>{{application.field_visit_date}}</td>
+</tr>
+
+
+<tr>
+<td>Insurance Recommended</td>
+<td>
+{% if application.insurance_recommended == 1 %}
+Yes
+{% else %}
+No
+{% endif %}
+
+</td>
+
+</tr> 
+<tr>
+    <td>Add Amount</td>
+   {% if applyData.insurance_recommended == 1 %}
+    <a href="{% url 'Your_Previous_Page_URL' %}">Back to List</a>
+
+   
+{% else %}
+    <div style="color: #721c24; background-color: #f8d7da; padding: 15px; border-radius: 5px; text-align: center;">
+        <strong>Action Denied:</strong> Insurance was not recommended for this application. 
+        You cannot add a subsidy amount.
+    </div>
+    <a href="{% url 'Your_Previous_Page_URL' %}">Back to List</a>
+{% endif %}
+</tr>
+</table>

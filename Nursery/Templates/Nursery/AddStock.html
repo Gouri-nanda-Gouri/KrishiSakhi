@@ -1,0 +1,60 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Stock</title>
+    </head>
+    <body>
+        <h1 align="center">ADD STOCK</h1>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table border="2" align="center"  enctype="multipart/form-data">
+                <tr>
+                    <td>Product</td>
+                    <td><input type="text" name="txt_product" value="{{product.product_name}}"></td>
+                </tr>
+                <tr>
+                <td>Quantity</td>
+                <td><input type="text" name="txt_quantity" value="{{editData.stock_quantity}}"></td>
+            </tr>
+            
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+                
+            </tr></table>
+    </form>
+
+    <br>
+    <br>
+
+    <table border="2"><tr>
+    <td>SLNO</td>
+    <td>Product</td>
+    <td>Stock</td>
+    <td>Action</td>
+
+</tr>
+{% for i in stockData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.product.product_name}}</td>
+    <td>{{i.stock_quantity}}</td>
+    <td>
+        <a href="{% url 'Nursery:editStock' i.product.id i.id %}">Edit</a>
+        <a href="{% url 'Nursery:delStock' i.id %}">Delete</a>
+        
+    </tr>
+{% endfor %}
+</table>   
+</body>
+</html>
+
+
+    
+    {% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Nursery:AddStock' pid %}"
+</script>
+{% endif %}

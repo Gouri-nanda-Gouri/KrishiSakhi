@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+</head>
+<body>
+
+    <h1 align="center">My Profile</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+    <table border="2" align="center"><tr>
+        <td colspan="2" align="center">
+          <img src="{{krishibhavandata.krishibhavan_photo.url}}" width="100">
+        </td>
+       
+    </tr>
+    <tr>
+        <td>Name</td>
+        <td>{{krishibhavandata.krishibhavan_name}}</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>{{krishibhavandata.krishibhavan_email}}</td>
+    </tr>
+    <tr>
+        <td>Contact</td>
+        <td>{{krishibhavandata.krishibhavan_contact}}</td>
+    </tr>
+    <tr>
+        <td>Address</td>
+        <td>{{krishibhavandata.krishibhavan_address}}</td>
+    </tr>
+    <tr>
+        <td>District</td>
+        <td>{{krishibhavandata.place.district.district_name}}</td>
+    </tr>
+    <tr>
+        <td>Place</td>
+        <td>{{krishibhavandata.place.place_name}}</td>
+    </tr>
+    <tr>
+        <td colspan="2" align="center">
+            <a href="{% url 'Krishibhavan:EditProfile' %}" >Edit Profile</a>
+            
+        </td>
+        
+    </tr></table>
+  </form> 
+  
+  <a href="{% url 'Krishibhavan:HomePage' %}">Home Page</a>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserList</title>
+</head>
+<body>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center"><tr>
+        <td>SLNo</td>
+        <td>Name</td>
+        <td>Email</td>
+        <td>Contact</td>
+        <td>Address</td>
+        <td>Photo</td>
+        <td>Distance</td>
+        <td>Place</td>
+    </tr>
+    {% for i in userdata %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{i.user_name}}</td>
+        <td>{{i.user_email}}</td>
+        <td>{{i.user_contact}}</td>
+        <td>{{i.user_address}}</td>
+        <td><img src="{{i.user_photo.url}}" width="100"></td>
+        <td>{{i.user_place.district.district_name}}</td>
+        <td>{{i.user_place.place_name}}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'Admin:HomePage' i.id %}">Home Page</a>
+
+    
+</body>
+</html>

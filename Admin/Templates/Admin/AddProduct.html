@@ -1,0 +1,84 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Product</title>
+    </head>
+    <body>
+        <h1 align="center">ADD PRODUCT</h1>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table border="2" align="center"  enctype="multipart/form-data"><tr>
+                <td>Name</td>
+                <td><input type="text" name="txt_name" id="" required ></td>
+            </tr>
+            <tr>
+                <td>Details</td>
+                <td><input type="text" name="txt_details" id="" required ></td>
+            </tr>
+            <tr>
+                <td>Photo</td>
+                <td><input type="file" name="txt_photo" id="" required ></td>
+            </tr>
+            <tr>
+                <td>Type</td>
+                <td>
+                    <select name="sel_producttype" id="sel_producttype">
+            <option value="">..Select Product Type..</option>
+            {% for i in productTypeData %}
+            <option value="{{i.id}}">{{i.producttype_name}}</option>
+            {% endfor %}
+            </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Price</td>
+                <td><input type="number" name="txt_price" id=""></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+                
+            </tr></table>
+    </form>
+
+    <br>
+    <br>
+
+    <table border="2"><tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Details</td>
+    <td>Photo</td>
+    <td>Type</td>
+    <td>Price</td>
+    <td>Action</td>
+
+</tr>
+{% for i in productData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.product_name}}</td>
+    <td>{{i.product_details}}</td>
+    <td><img src="{{i.product_photo.url}}" width="100" alt=""></td></td>
+    <td>{{i.product_type.producttype_name}}</td>
+    <td>{{i.product_price}}</td>
+    <td>
+        <a href="{% url 'Admin:delProduct' i.id %}">Delete</a>
+        
+    </tr>
+{% endfor %}
+</table>   
+</body>
+</html>
+
+
+    
+    {% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:AddProduct' %}"
+</script>
+{% endif %}
+
+

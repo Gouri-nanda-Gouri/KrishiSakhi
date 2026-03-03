@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Complaints</title>
+</head>
+<body>
+    
+    <form action="" method="post">
+        {% csrf_token %}
+    
+    <table border="2"><tr>
+    <td>SLNo</td>
+    <td>User Name</td>
+    <td>Title</td>
+    <td>Content</td>
+    <td>Date</td>
+    <td>Action</td>
+
+</tr>
+
+{% for i in complaintData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.user_id.user_name}}</td>
+    <td>{{i.complaint_title}}</td>
+    <td>{{i.complaint_content}}</td>
+    <td>{{i.complaint_date}}</td>
+    <td> <a href="{% url 'Admin:Reply' i.id %}">Reply</a></td>
+</tr>
+{% endfor %}
+
+    </table>
+    </form>
+    
+    <a href="{% url 'Admin:HomePage' i.id %}">Home Page</a>
+   
+</body>
+</html>   
+        
+    

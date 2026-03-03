@@ -1,0 +1,164 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishibhavan Officer Registration</title>
+</head>
+<body>
+    <h1 align="center">Krishibhavan Officer Registration</h1>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <table border="2" align="center"><tr>
+            <td>Name</td>
+            <td><input type="text" name="txt_name" id="" required title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$"></td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td><input type="email" name="txt_email" id="" required></td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td><input type="text" name="txt_contact" id="" pattern="[7-9]{1}[0-9]{9}" 
+                title="Phone number with 7-9 and remaing 9 digit with 0-9"required ></td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td><textarea name="txt_address" id="" required ></textarea></td>
+        </tr>
+        <tr>
+        <td>District</td>
+        <td><select name="sel_district" id="sel_district" required >
+            <option value="">..Select District..</option>
+            {% for i in districtData %}
+            <option value="{{i.id}}">{{i.district_name}}</option>
+            {% endfor %}
+            </select>
+
+        </td>
+        </tr>
+        <tr>
+            <td>Place</td>
+            <td><select name="sel_place" id="sel_place" required >
+                 <option value="">..Select Place..</option></select>
+
+                </td>
+            </tr>
+            <tr>
+            <td>Krishibhavan</td>
+        <td><select name="sel_krishibhavan" id="sel_krishibhavan" required >
+            <option value="">..Select Krishibhavan..</option>
+           
+            </select>
+         </td>
+         </tr>
+         <tr>
+            <td>Photo</td>
+            <td><input type="file" name="txt_photo" id="" required ></td>
+        </tr>
+        <tr>
+            <td>Proof</td>
+            <td><input type="file" name="txt_proof" id="" required ></td>
+        </tr>
+        <tr>
+            <td>DOJ</td>
+            <td><input type="date" name="txt_doj" id="" required ></td>
+        </tr>
+        
+        <tr><td colspan="2" align=center ><input type="submit" value="Register"></td></tr>
+
+
+        
+    </table>
+</form>
+
+<a href="{% url 'Admin:HomePage' %}">Home Page</a>
+
+<br>
+
+
+<table border="2"><tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Email</td>
+    <td>Contact</td>
+    <td>Address</td>
+    <td>District</td>
+    <td>Place</td>
+    <td>Krishibhavan</td>
+    <td>Photo</td>
+    <td>Proof</td>
+    <td>DOJ</td>
+    <td>Action</td>
+
+</tr>
+{% for i in kdata %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.krishibhavanofficer_name}}</td>
+    <td>{{i.krishibhavanofficer_email}}</td>
+    <td>{{i.krishibhavanofficer_contact}}</td>
+    <td>{{i.krishibhavanofficer_address}}</td>
+    <td>{{i.place.district.district_name}}</td>
+    <td>{{i.place.place_name}}</td>
+    <td>{{i.krishibhavan.krishibhavan_name}}</td>
+    <td><img src="{{i.krishibhavanofficer_photo.url}}" width="100" alt=""></td>
+    <td><img src="{{i.krishibhavanofficer_proof.url}}" width="100" alt=""></td>
+    <td>{{i.krishibhavanofficer_doj}}</td>
+    <td>
+        <a href="{% url 'Admin:delKrishibhavan' i.id %}">Delete</a>
+    </tr>
+{% endfor %}
+</table>       
+</body>
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $('#sel_district').change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Guest:AjaxPlace' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did },
+            success: function (data) {
+                $('#sel_place').html(data);
+            }
+        });
+    });
+</script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+<script>
+    $('#sel_place').change(function () {
+        var kid = $(this).val();
+        var ur = "{% url 'Admin:AjaxKrishibhavan' %}"
+        $.ajax({
+            url: ur,
+            data: { kid: kid },
+            success: function (data) {
+                $('#sel_krishibhavan').html(data);
+            }
+        });
+    });
+</script>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:KrishibhavanOfficerRegistration' %}"
+</script>
+{% endif %}
+
+
+
+
+
+

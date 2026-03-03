@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Request</title>
+</head>
+
+<body>
+    <h1 align="center">My Request</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>SLNo</td>
+            <td>Farmer</td>
+            <td>Details</td>
+            <td>Type</td>
+            <td>Address</td>
+            
+            <td>Request Date</td>
+            <td>Status</td>
+        </tr>
+        {% for i in requestData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.farmer.farmer_name}}</td>
+            <td>{{i.request_details}}</td>
+            <td>{{i.requesttype.requesttype_name}}</td>
+            <td>{{i.request_address}}</td>
+            <td>{{i.request_date}}</td>
+
+            <td>
+                {% if i.request_status == 3 %}
+                
+                         <a href="{% url 'FieldOfficer:Complete' i.id %}">Complete</a>
+                {% elif i.request_status == 4 %}
+                Completed
+                         <a href="{% url 'FieldOfficer:AddReport' i.id %}">AddReport</a>
+
+                {% elif i.request_status == 5 %}
+                Report Added
+
+
+                {% endif %}
+
+
+            </td>
+</tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Farmer:HomePage' %}">Home Page</a>
+
+
+</body>
+
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Krishibhavan:ViewRequest' %}"
+</script>
+{% endif %}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Krishi Bhavan Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+        .sidebar {
+            height: 100vh;
+            background-color: #1b5e20;
+            padding-top: 20px;
+        }
+        .sidebar a {
+            color: white;
+            padding: 12px;
+            display: block;
+            text-decoration: none;
+            font-size: 15px;
+        }
+        .sidebar a:hover {
+            background-color: #2e7d32;
+        }
+        .dashboard-card {
+            border-left: 5px solid #2e7d32;
+            transition: 0.3s;
+        }
+        .dashboard-card:hover {
+            transform: scale(1.02);
+        }
+        .header {
+            background-color: white;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar">
+            <h4 class="text-center text-white">🌾 Krishi Bhavan</h4>
+            <hr class="text-white">
+
+            <a href="{% url 'Krishibhavan:EditProfile' %}">Edit Profile</a>
+            <a href="{% url 'Krishibhavan:MyProfile' %}">My Profile</a>
+            <a href="{% url 'Krishibhavan:ViewFarmerApplications' %}">View Applications</a>
+            <a href="{% url 'Krishibhavan:FieldOfficerRegistration' %}">Field Officer Registration</a>
+
+            <a href="{% url 'Krishibhavan:LandOwnerVerification' %}">Land Owner Verification</a>
+            <a href="{% url 'Krishibhavan:TenantFarmerVerification' %}">Tenant Farmer Verification</a>
+            <a href="{% url 'Krishibhavan:GovtLandHolderVerification' %}">Govt LandHolder Verification</a>
+            <a href="{% url 'Krishibhavan:GroupFarmerVerification' %}">Group Farmer Verification</a>
+
+            <a href="{% url 'Krishibhavan:NurseryList' %}">Nursery List</a>
+            <a href="{% url 'Krishibhavan:ViewRequest' %}">View Requests</a>
+            <a href="{% url 'Krishibhavan:ViewProductReport' %}">Product Report</a>
+            <a href="{% url 'Krishibhavan:AddSubsidyAmt' %}">Add Subsidy Amount</a>
+            <a href="{% url 'Krishibhavan:Logout' %}" class="text-warning">Logout</a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10">
+
+            <!-- Header -->
+            <div class="header">
+                <h3>Welcome Krishi Bhavan Officer 👩‍🌾</h3>
+            </div>
+
+            <div class="container mt-4">
+
+                <!-- Dashboard Cards -->
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+                        <div class="card dashboard-card shadow-sm">
+                            <div class="card-body">
+                                <h5>Total Farmer Applications</h5>
+                                <p class="fs-4 text-success">View & Manage</p>
+                                <a href="{% url 'Krishibhavan:ViewFarmerApplications' %}" class="btn btn-success btn-sm">Open</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card dashboard-card shadow-sm">
+                            <div class="card-body">
+                                <h5>Farmer Verification</h5>
+                                <p class="fs-4 text-success">Approve / Reject</p>
+                                <a href="{% url 'Krishibhavan:LandOwnerVerification' %}" class="btn btn-success btn-sm">Verify</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card dashboard-card shadow-sm">
+                            <div class="card-body">
+                                <h5>Field Officers</h5>
+                                <p class="fs-4 text-success">Register Officers</p>
+                                <a href="{% url 'Krishibhavan:FieldOfficerRegistration' %}" class="btn btn-success btn-sm">Register</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card dashboard-card shadow-sm">
+                            <div class="card-body">
+                                <h5>Nursery & Stock</h5>
+                                <p class="fs-4 text-success">Manage Nurseries</p>
+                                <a href="{% url 'Krishibhavan:NurseryList' %}" class="btn btn-success btn-sm">View</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card dashboard-card shadow-sm">
+                            <div class="card-body">
+                                <h5>Service Requests</h5>
+                                <p class="fs-4 text-success">Check Requests</p>
+                                <a href="{% url 'Krishibhavan:ViewRequest' %}" class="btn btn-success btn-sm">Open</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="card dashboard-card shadow-sm">
+                            <div class="card-body">
+                                <h5>Subsidy Management</h5>
+                                <p class="fs-4 text-success">Add Subsidy Amount</p>
+                                <a href="{% url 'Krishibhavan:AddSubsidyAmt' %}" class="btn btn-success btn-sm">Add</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

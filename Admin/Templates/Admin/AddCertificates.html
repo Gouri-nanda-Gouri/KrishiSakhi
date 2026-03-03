@@ -1,0 +1,90 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Certificates</title>
+    </head>
+    <body>
+        <h1 align="center">ADD CERTIFICATES</h1>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table border="2" align="center"  enctype="multipart/form-data"><tr>
+                <td>Certificate Name</td>
+                <td><input type="text" name="txt_name" value="{{editData.certificate_name}}" id="" required ></td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td><input type="text" name="txt_description" value="{{editData.certificate_description}}" id="" required ></td>
+            </tr>
+            <tr>
+                <td>Certificate File</td>
+                <td><input type="file" name="txt_file" value="{{editData.certificate_file}}" id="" required ></td>
+            </tr>
+            <tr>
+                <td>Required Documents</td>
+                <td><textarea name="txt_documents" value="" id="" required >{{editData.certificate_requireddocuments}}</textarea></td>
+            </tr>
+            <tr>
+                <td>Validity Period</td>
+                <td><input type="text" name="txt_validity" value="{{editData.certificate_validity}}" id="" required ></td>
+            </tr>
+            <tr>
+                <td>Renewable</td>
+                <td><input type="radio" name="renew" value="yes">Yes
+                    <input type="radio" name="renew" value="no">No
+                </td>
+            </tr>
+            
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+                
+            </tr></table>
+    </form>
+
+    <br>
+    <br>
+
+    <table border="2"><tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Description</td>
+    <td>Certificate File</td>
+    <td>Required Documents</td>
+    <td>Validity Period</td>
+    <td>Renewable</td>
+    <td>Actions</td>
+
+    
+
+</tr>
+{% for i in certificateData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.certificate_name}}</td>
+    <td>{{i.certificate_description}}</td>
+    <td>
+    <a href="{{i.certificate_file.url}}"> View Bank Passbook </a>
+    </td>
+    <td>{{i.certificate_requireddocuments}}</td>
+    <td>{{i.certificate_validity}}</td>
+    <td>{{i.certificate_renewable}}</td>
+    <td>
+        <a href="{% url 'Admin:delCertificate' i.id %}">Delete</a>
+        <a href="{% url 'Admin:editCertificate' i.id %}">Edit</a>
+        <a href="{% url 'Admin:requireddocuments' i.id %}">Required Documents</a>
+        
+    </tr>
+{% endfor %}
+</table>   
+</body>
+</html>
+
+
+    
+    {% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:AddCertificates' %}"
+</script>
+{% endif %}

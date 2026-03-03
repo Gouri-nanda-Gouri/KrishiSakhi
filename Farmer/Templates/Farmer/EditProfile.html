@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+</head>
+<body>
+    <h1 align="center"> Edit Profile</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+        <table border="2" align="center"><tr>
+            <td>Name</td>
+            <td><input type="text" name="txt_name" id=""  value="{{farmerData.farmer_name}}">
+            </td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td><input type="email" name="txt_email" id="" value="{{farmerData.farmer_email}}"></td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td><input type="number" name="txt_contact" id="" value="{{farmerData.farmer_contact}}"></td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td><textarea name="txt_address" id="" >{{farmerData.farmer_address}}</textarea></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <input type="submit" value="Update">
+            </td>
+           
+        </tr></table>
+ </form>
+ 
+ <a href="{% url 'Farmer:HomePage' %}">Home Page</a>
+
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Farmer:MyProfile' %}"
+</script>
+{% endif %}

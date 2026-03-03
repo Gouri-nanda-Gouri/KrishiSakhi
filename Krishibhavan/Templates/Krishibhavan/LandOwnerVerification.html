@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Land Owner Farmer Verification</title>
+</head>
+<body>
+    <h1 align="center">Land Owner Farmer Verification</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+
+    <h2 align="center"><u>Land Owner</u></h2>
+    
+    <table border="2"><tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Email</td>
+    <td>Gender</td>
+    <td>DOB</td>
+    <td>Contact</td>
+    <td>Address</td>
+    <td>District</td>
+    <td>Place</td>
+    <td>Krishibhavan</td>
+    <td>Photo</td>
+    <td>Aadhaar Card</td>
+    <td>Ration Card</td>
+    <td>Farmer Type</td>
+    <td>Land Ownership Certificate</td>
+    <td>Latest Land Tax Receipt</td>
+    <td>Possession Certificate</td>
+    <td>Bank Passbook</td>
+    <td>Actions</td>
+    </tr>
+{% for i in farmerData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.farmer_name}}</td>
+    <td>{{i.farmer_email}}</td>
+    <td>{{i.farmer_gender}}</td>
+    <td>{{i.farmer_dob}}</td>
+    <td>{{i.farmer_contact}}</td>
+    <td>{{i.farmer_address}}</td>
+    <td>{{i.krishibhavan.place.district.district_name}}</td>
+    <td>{{i.krishibhavan.place.place_name}}</td>
+    <td>{{i.krishibhavan.krishibhavan_name}}</td>
+    <td><img src="{{i.farmer_photo.url}}" width="100" alt=""></td>
+    <td>
+    <a href="{{i.farmer_aadharcard.url}}"> View Aadhaar Card </a>
+    </td>
+    <td>
+    <a href="{{i.farmer_rationcard.url}}"> View Ration Card</a>
+    </td>
+    <td>{{i.farmertype.farmertype_name}}</td>
+    <td>
+    <a href="{{i.farmer_document1.url}}"> View Land Ownership Certificate</a>
+    </td>
+    <td>
+    <a href="{{i.farmer_document2.url}}"> View Latest Land Tax Receipt</a>
+    </td>
+    <td>
+    <a href="{{i.farmer_document3.url}}"> View Possession Certificate </a>
+    </td>
+    <td>
+    <a href="{{i.farmer_bankpassbook.url}}"> View Bank Passbook </a>
+    </td>
+    <td> 
+         <a href="{% url 'Krishibhavan: LandOwnerFarmerAccept' i.id %}">Accept</a>
+         <a href="{% url 'Krishibhavan: LandOwnerFarmerReject' i.id %}">Reject</a>
+    </td>
+{% endfor %}
+</table>
+
+</body>
+</html>

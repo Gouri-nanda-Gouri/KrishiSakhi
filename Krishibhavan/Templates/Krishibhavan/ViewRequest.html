@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Request</title>
+</head>
+
+<body>
+    <h1 align="center">My Request</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>SLNo</td>
+            <td>Farmer</td>
+            <td>Details</td>
+            <td>Type</td>
+            <td>Address</td>
+            
+            <td>Request Date</td>
+            <td>Status</td>
+        </tr>
+        {% for i in requestData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.farmer.farmer_name}}</td>
+            <td>{{i.request_details}}</td>
+            <td>{{i.requesttype.requesttype_name}}</td>
+            <td>{{i.request_address}}</td>
+            <td>{{i.request_date}}</td>
+
+            <td>
+                {% if i.request_status == 0 %}
+                         <a href="{% url 'Krishibhavan:AcceptRequest' i.id %}">Accept Request</a>
+                         <a href="{% url 'Krishibhavan:RejectRequest' i.id %}">Reject Request</a>
+
+                {% elif i.request_status == 1 %}
+                Accepted
+                <a href="{% url 'Krishibhavan:AssignFieldOfficer' i.id %}">Assign FieldOfficer</a>
+
+
+                {% elif i.request_status == 2 %}
+                Rejected
+
+                {% elif i.request_status == 3 %}
+                Field Officer Assigned
+                 {% elif i.request_status == 4 %}
+                Completed
+
+                {% elif i.request_status == 5 %}
+                Report Added
+                <a href="{% url 'Krishibhavan:ViewReport' i.id %}"> View Report</a>
+
+
+
+                {% endif %}
+
+
+            </td>
+</tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Farmer:HomePage' %}">Home Page</a>
+
+
+</body>
+
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Krishibhavan:ViewRequest' %}"
+</script>
+{% endif %}

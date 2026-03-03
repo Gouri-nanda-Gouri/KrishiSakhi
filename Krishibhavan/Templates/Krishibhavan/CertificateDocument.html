@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Certificate</title>
+</head>
+<body>
+<center>
+    <h3>Government of Kerala</h3>
+    <h4>Department of Agriculture Development & Farmers Welfare</h4>
+    <h4>Krishibhavan {{ applyData.krishibhavan.krishibhavan_name }}</h4>
+
+    <h2><u>{{ applyData.certificate.certificate_name }}</u></h2>
+</center>
+
+<br><br>
+
+<p>
+    This is to certify that <b>{{ applyData.farmer.farmer_name }}</b>, 
+    residing at <b>{{ applyData.farmer.farmer_address }}</b>, 
+    is a registered <b>{{ applyData.farmer.farmertype.farmertype_name }}</b> 
+    under this Krishibhavan.
+</p>
+
+<br>
+
+<p>
+    The above details have been verified with the documents submitted 
+    and found correct as per records maintained in this office.
+</p>
+
+<br>
+
+<p>
+    This certificate is issued based on Application ID 
+    <b>{{ applyData.id }}</b> dated 
+    <b>{{ applyData.application_date }}</b> 
+    for official purposes.
+</p>
+
+<br><br><br>
+
+<table width="100%">
+    <tr>
+        <td>
+            Date: {{ current_date }} <br>
+            Place: {{ applyData.krishibhavan.place.place_name }}
+        </td>
+
+        <td align="right">
+            Agricultural Officer <br>
+            Krishibhavan {{ applyData.krishibhavan.krishibhavan_name }} <br>
+            (Official Seal)
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

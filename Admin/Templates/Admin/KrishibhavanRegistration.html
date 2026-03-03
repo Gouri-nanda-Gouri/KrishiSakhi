@@ -1,0 +1,127 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishibhavan Registration</title>
+</head>
+<body>
+    <h1 align="center">KRISHIBHAVAN REGISTRATION</h1>
+    <form action="" method="post" enctype="multipart/form-data" >
+        {% csrf_token %}
+        <table border="2" align="center"><tr>
+            <td>Name</td>
+            <td><input type="text" name="txt_name" id="" title="Name Allows Only Alphabets,Spaces and First Letter Must Be Capital Letter" pattern="^[A-Z]+[a-zA-Z ]*$"></td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td><input type="email" name="txt_email" id=""></td>
+        </tr>
+        <tr>
+            <td>Password</td>
+            <td><input type="password" name="txt_password" id="" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required name="txt_pass"></td>
+        </tr>
+        <tr>
+            <td>Contact</td>
+            <td><input type="text" name="txt_contact" id=""  pattern="[7-9]{1}[0-9]{9}" 
+                title="Phone number with 7-9 and remaing 9 digit with 0-9"></td>
+        </tr>
+        <tr>
+            <td>District</td>
+            <td>
+                <select name="sel_district" id="sel_district">
+            <option value="">..Select District..</option>
+            {% for i in districtData %}
+            <option value="{{i.id}}">{{i.district_name}}</option>
+            {% endfor %}
+            </select>
+        </td>
+        </tr>
+        <tr>
+            <td>Place</td>
+            <td>
+                <select name="sel_place" id="sel_place">
+                 <option value="">..Select Place..</option></select>
+        </td>
+        </tr>
+        <tr>
+            <td>Address</td>
+            <td><textarea name="txt_address" id=""></textarea></td>
+        </tr>
+        <tr>
+            <td>Photo</td>
+            <td><input type="file" name="txt_photo" id=""></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <input type="submit" name="submit" value="Submit">
+                <input type="submit" name="submit" value="Cancel">
+
+            </td>
+            
+        </tr>
+            </table>
+</form>
+
+<a href="{% url 'Admin:HomePage' %}">Home Page</a>
+
+<br>
+
+
+<table border="2"><tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Email</td>
+    <td>Contact</td>
+    <td>District</td>
+    <td>Place</td>
+    <td>Address</td>
+    <td>Photo</td>
+    <td>Action</td>
+
+</tr>
+{% for i in kdata %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.krishibhavan_name}}</td>
+    <td>{{i.krishibhavan_email}}</td>
+    <td>{{i.krishibhavan_contact}}</td>
+    <td>{{i.place.district.district_name}}</td>
+    <td>{{i.place.place_name}}</td>
+    <td>{{i.krishibhavan_address}}</td>
+    <td><img src="{{i.krishibhavan_photo.url}}" width="100" alt=""></td>
+    
+    <td>
+        <a href="{% url 'Admin:delKrishibhavan' i.id %}">Delete</a>
+    </tr>
+{% endfor %}
+</table>   
+</body>
+</html>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $('#sel_district').change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Guest:AjaxPlace' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did },
+            success: function (data) {
+                $('#sel_place').html(data);
+            }
+        });
+    });
+</script>
+
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:KrishibhavanRegistration' %}"
+</script>
+{% endif %}
+

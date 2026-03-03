@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Review</title>
+</head>
+<body>
+
+<h1 align="center">APPLICATION REVIEW</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <!-- ================= APPLICATION SUMMARY ================= -->
+    <h3 align="center">Application Summary</h3>
+    <table border="2" align="center">
+
+        <tr>
+            <td>Application ID</td>
+            <td>{{ applyData.id }}</td>
+        </tr>
+
+        <tr>
+            <td>Service Type</td>
+            <td>
+                {% if applyData.certificate %}
+                    Certificate
+                {% elif applyData.subsidy %}
+                    Subsidy
+                {% endif %}
+            </td>
+        </tr>
+
+        <tr>
+            <td>Service Name</td>
+            <td>
+                {% if applyData.certificate %}
+                    {{ applyData.certificate.certificate_name }}
+                {% elif applyData.subsidy %}
+                    {{ applyData.subsidy.subsidy_name }}
+                {% endif %}
+            </td>
+        </tr>
+
+        <tr>
+            <td>Application Date</td>
+            <td>{{ applyData.application_date }}</td>
+        </tr>
+
+        <tr>
+            <td>Current Status</td>
+            <td>
+                {% if applyData.application_status == 0 %}
+                    Pending
+                {% elif applyData.application_status == 1 %}
+                    Approved
+                {% elif applyData.application_status == 2 %}
+                    Rejected
+                {% endif %}
+            </td>
+        </tr>
+
+    </table>
+
+
+    <!-- ================= FARMER DETAILS ================= -->
+    <h3 align="center">Farmer Details</h3>
+    <table border="2" align="center">
+
+        <tr><td>Farmer Name</td><td>{{ applyData.farmer.farmer_name }}</td></tr>
+        <tr><td>Email</td><td>{{ applyData.farmer.farmer_email }}</td></tr>
+        <tr><td>Contact</td><td>{{ applyData.farmer.farmer_contact }}</td></tr>
+        <tr><td>Gender</td><td>{{ applyData.farmer.farmer_gender }}</td></tr>
+        <tr><td>DOB</td><td>{{ applyData.farmer.farmer_dob }}</td></tr>
+        <tr><td>Address</td><td>{{ applyData.farmer.farmer_address }}</td></tr>
+        <tr><td>Farmer Type</td><td>{{ applyData.farmer.farmertype.farmertype_name }}</td></tr>
+
+        <tr>
+            <td>Aadhaar Card</td>
+            <td><a href="{{ applyData.farmer.farmer_aadharcard.url }}" target="_blank">View</a></td>
+        </tr>
+
+        <tr>
+            <td>Ration Card</td>
+            <td><a href="{{ applyData.farmer.farmer_rationcard.url }}" target="_blank">View</a></td>
+        </tr>
+
+        <tr>
+            <td>Bank Passbook</td>
+            <td><a href="{{ applyData.farmer.farmer_bankpassbook.url }}" target="_blank">View</a></td>
+        </tr>
+
+    </table>
+
+
+    <!-- ================= REGISTRATION LAND DOCUMENTS ================= -->
+    <h3 align="center">Registration Land Proof Documents</h3>
+    <table border="2" align="center">
+
+        {% if applyData.farmer.farmertype.farmertype_name == "Land Owner" %}
+
+            {% if applyData.farmer.farmer_document1 %}
+            <tr>
+                <td>Land Ownership Certificate / Title Deed</td>
+                <td><a href="{{ applyData.farmer.farmer_document1.url }}" target="_blank">View</a></td>
+            </tr>
+            {% endif %}
+
+            {% if applyData.farmer.farmer_document2 %}
+            <tr>
+                <td>Latest Land Tax Receipt</td>
+                <td><a href="{{ applyData.farmer.farmer_document2.url }}" target="_blank">View</a></td>
+            </tr>
+            {% endif %}
+
+            {% if applyData.farmer.farmer_document3 %}
+            <tr>
+                <td>Possession Certificate</td>
+                <td><a href="{{ applyData.farmer.farmer_document3.url }}" target="_blank">View</a></td>
+            </tr>
+            {% endif %}
+
+        {% elif applyData.farmer.farmertype.farmertype_name == "Tenant Farmer" %}
+
+            {% if applyData.farmer.farmer_document1 %}
+            <tr>
+                <td>Registered Lease Agreement</td>
+                <td><a href="{{ applyData.farmer.farmer_document1.url }}" target="_blank">View</a></td>
+            </tr>
+            {% endif %}
+
+            {% if applyData.farmer.farmer_document2 %}
+            <tr>
+                <td>Cultivation Certificate</td>
+                <td><a href="{{ applyData.farmer.farmer_document2.url }}" target="_blank">View</a></td>
+            </tr>
+            {% endif %}
+
+        {% elif applyData.farmer.farmertype.farmertype_name == "Govt. Land Holder" %}
+
+            {% if applyData.farmer.farmer_document1 %}
+            <tr>
+                <td>Pattayam</td>
+                <td><a href="{{ applyData.farmer.farmer_document1.url }}" target="_blank">View</a></td>
+            </tr>
+            {% endif %}
+
+        {% elif applyData.farmer.farmertype.farmertype_name == "Group Farmer" %}
+
+            {% if applyData.farmer.farmer_document1 %}
+            <tr>
+                <td>Padashekhara Committee Certificate</td>
+                <td><a href="{{ applyData.farmer.farmer_document1.url }}" target="_blank">View</a></td>
+            </tr>
+            {% endif %}
+
+        {% endif %}
+
+    </table>
+
+
+   <h3 align="center">Application Specific Documents</h3>
+<table border="2" align="center">
+
+    <tr>
+        <th>Document Name</th>
+        <th>File</th>
+    </tr>
+
+    {% for doc in applyDocs %}
+    <tr>
+        <td>{{ doc.certificatedoc.doctype.doctype_name }}</td>
+        <td>
+            <a href="{{ doc.applydoc_file.url }}" >
+                View
+            </a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No documents uploaded</td>
+    </tr>
+    {% endfor %}
+
+</table>
+    {% if applyData.application_status == 1 %}
+    <a href="{% url 'Krishibhavan:download_certificate' applyData.id %}">
+    Download Certificate (PDF)
+</a>
+{% endif %}
+    <!-- ================= DECISION SECTION ================= -->
+    {% if applyData.application_status == 0 %}
+
+    <h3 align="center">Decision</h3>
+    <table border="2" align="center">
+
+        <tr>
+            <td>Decision</td>
+            <td>
+                
+         <a href="{% url 'Krishibhavan:ApplicationApprove' applyData.id %}">Accept</a>
+
+         <a href="{% url 'Krishibhavan:ApplicationReject' applyData.id %}">Reject</a>
+
+
+            </td>
+        </tr>
+
+        <tr>
+            <td>Remarks / Rejection Reason</td>
+            <td><textarea name="remarks"></textarea></td>
+        </tr>
+
+        <tr>
+            <td colspan="2" align="center">
+                <input type="submit" value="Submit Decision">
+            </td>
+        </tr>
+
+    </table>
+
+    {% endif %}
+
+</form>
+
+<br>
+<center>
+    <a href="{% url 'Krishibhavan:HomePage' %}">Home Page</a>
+</center>
+
+</body>
+</html>
+{% if msg %}
+<script>
+    alert('{{msg}}')
+    window.location="{% url 'Krishibhavan:CertificateDocument' fid %}"
+</script>
+{% endif %}

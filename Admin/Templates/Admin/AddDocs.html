@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Documents</title>
+</head>
+
+<body>
+    <h1 align="center">Add Required Documents</h1>
+    <form action="" method="post">
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+                <td>Document Type</td>
+                <td>
+                    <select name="sel_doctype" id="sel_doctype">
+            <option value="">..Select Document Type..</option>
+            {% for i in docTypeData %}
+            <option value="{{i.id}}">{{i.doctype_name}}</option>
+            {% endfor %}
+            </select>
+                </td>
+            </tr>
+    <tr>
+        <td colspan="2" align="center">
+            <input type="submit" value="Submit">
+        </td>
+        
+    </tr></table>
+    </form>
+
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:requireddocuments' did %}"
+</script>
+{% endif %}
+
+

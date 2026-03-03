@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+</head>
+<body>
+
+    <h1 align="center">My Profile</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+    <table border="2" align="center"><tr>
+        <td colspan="2" align="center">
+          <img src="{{nurseryData.nursery_photo.url}}" width="100">
+        </td>
+       
+    </tr>
+    <tr>
+        <td>Name</td>
+        <td>{{nurseryData.nursery_name}}</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>{{nurseryData.nursery_email}}</td>
+    </tr>
+    <tr>
+        <td>Contact</td>
+        <td>{{nurseryData.nursery_contact}}</td>
+    </tr>
+    <tr>
+        <td>Address</td>
+        <td>{{nurseryData.nursery_address}}</td>
+    </tr>
+    <tr>
+        <td>District</td>
+        <td>{{nurseryData.krishibhavan.place.district.district_name}}</td>
+    </tr>
+    <tr>
+        <td>Place</td>
+        <td>{{nurseryData.krishibhavan.place.place_name}}</td>
+    </tr>
+    <tr>
+        <td>Krishibhavan</td>
+        <td>{{nurseryData.krishibhavan.krishibhavan_name}}</td>
+    </tr>
+
+    <tr>
+        <td colspan="2" align="center">
+            <a href="{% url 'Nursery:EditProfile' %}" >Edit Profile</a>|
+            <a href="{% url 'Nursery:ChangePassword' %}" >Change Password</a>
+
+            
+        </td>
+        
+    </tr></table>
+  </form> 
+  
+  <a href="{% url 'Nursery:HomePage' %}">Home Page</a>
+
+</body>
+</html>

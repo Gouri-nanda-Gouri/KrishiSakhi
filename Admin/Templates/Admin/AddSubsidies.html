@@ -1,0 +1,97 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Subsidies</title>
+    </head>
+    <body>
+        <h1 align="center">ADD SUBSIDIES</h1>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table border="2" align="center"  enctype="multipart/form-data"><tr>
+                <td>Subsidy Name</td>
+                <td><input type="text" name="txt_name" value="{{subsidyData.subsidy_name}}" id=""></td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td><input type="text" name="txt_description" value="{{subsidyData.subsidy_description}}"  id=""></td>
+            </tr>
+            <tr>
+                <td>Subsidy File</td>
+                <td><input type="file" name="txt_file" value="{{subsidyData.subsidy_file}}" id=""></td>
+            </tr>
+            <tr>
+                <td>Required Documents</td>
+                <td><textarea name="txt_documents" value= "{{subsidyData.subsidy_requireddocuments}}" id=""></textarea></td>
+            </tr>
+            <tr>
+                <td>Application Start Date</td>
+                <td><input type="date" name="txt_startdate" value= "{{subsidyData.subsidy_startdate}}"  id=""></td>
+            </tr>
+            <tr>
+                <td>Application End Date</td>
+                <td><input type="date" name="txt_enddate" value="{{subsidyData.subsidy_enddate}}"  id=""></td>
+            </tr>
+            
+            <tr>
+                <td colspan="2" align="center"><input type="submit" value="Submit"></td>
+                
+            </tr></table>
+    </form>
+
+    <br>
+    <br>
+
+    <table border="2"><tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Description</td>
+    <td>Subsidy File</td>
+    <td>Required Documents</td>
+    <td>Application Start Date</td>
+    <td>Application End Date</td>
+    <td>Status</td>
+    <td>Actions</td>
+
+    
+
+</tr>
+{% for i in subsidyData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.subsidy_name}}</td>
+    <td>{{i.subsidy_description}}</td>
+    <td>
+    <a href="{{i.subsidy_file.url}}"> View Subsidy File </a>
+    </td>
+    <td>{{i.subsidy_requireddocuments}}</td>
+    <td>{{i.subsidy_startdate}}</td>
+    <td>{{i.subsidy_enddate}}</td>
+
+    <td>
+         {% if i.subsidy_status == 0 %}
+        Active
+
+        {% endif %}
+    </td>
+    <td>
+        <a href="{% url 'Admin:delSubsidies' i.id %}">Delete</a>
+        <a href="{% url 'Admin:editSubsidies' i.id %}">Edit</a>
+        <a href="{% url 'Admin:subsidyrequireddocuments' i.id %}">Required Documents</a>
+        
+       
+    </tr>
+{% endfor %}
+</table>   
+</body>
+</html>
+
+
+    
+    {% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Admin:AddSubsidies' %}"
+</script>
+{% endif %}

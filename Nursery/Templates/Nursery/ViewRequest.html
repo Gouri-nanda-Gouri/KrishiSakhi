@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Product Request</title>
+</head>
+
+<body>
+    <h1 align="center">View Product Request</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>SLNo</td>
+            <td>Product Name</td>
+            <td>Photo</td>
+            <td>Price</td>
+            <td>Product Type</td>
+            <td>Quantity</td>
+            <td>Actions</td>
+        </tr>
+        {% for i in requestData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.product.product_name}} </td>
+            <td><img src="{{i.product.product_photo.url}}" width="100" alt=""></td>
+            <td>{{i.product.product_price}}</td>
+            <td>{{i.product.product_type.producttype_name}}</td>
+            <td>{{i.productrequest_quantity}}</td>
+           <td>
+{% if i.productrequest_status == 0 %}
+    <a href="{% url 'Nursery:ApproveRequest' i.id %}">Approve</a> |
+    <a href="{% url 'Nursery:RejectRequest' i.id %}">Reject</a>
+
+{% elif i.productrequest_status == 1 %}
+    Approved
+
+{% elif i.productrequest_status == 2 %}
+    Rejected
+
+{% elif i.productrequest_status == 3 %}
+    Payment Completed
+
+{% endif %}
+</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Nursery:HomePage' %}">Home Page</a>
+
+
+</body>
+
+</html>
+{% if msg %}
+
+<script>
+    alert('{{msg}}')
+    window.location ="{% url 'Nursery:ViewRequest' %}"
+</script>
+
+{% endif %}
+
+
+
+
+    

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Applications</title>
+</head>
+
+<body>
+    <h1 align="center">APPLICATIONS</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>SLNo</td>
+            <td>Farmer</td>
+            <td>Service Type</td>
+            <td>Service Name</td>
+            <td>Application Date</td>
+            <td>Status</td>
+            <td>Actions</td>
+        </tr>
+        {% for i in applyData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.farmer.farmer_name}} </td>
+            <td>
+                {% if i.certificate %}
+                Certificate
+                {% elif i.subsidy %}
+                Subsidy
+                {% endif %}
+            </td>
+
+            <td>
+                {% if i.certificate %}
+                {{ i.certificate.certificate_name }}
+                {% elif i.subsidy %}
+                {{ i.subsidy.subsidy_name }}
+                {% endif %}
+            </td>
+
+
+            <td>{{i.application_date}}</td>
+            <td>
+                {% if i.application_status == 0 %}
+                Pending
+
+                {% elif i.application_status == 1 %}
+                Approved
+                {% if i.subsidy %}
+                <br>
+                <a href="{% url 'Krishibhavan:AssignOfficer' i.id %}">
+                    Assign Field Officer
+                </a>
+                {% endif %}
+
+                {% elif i.application_status == 2 %}
+                Rejected
+
+                {% elif i.application_status == 3 %}
+                Assigned to Field Officer
+                {% elif i.application_status == 4 %}
+
+                <a href="{% url 'Krishibhavan:ViewFieldReport' i.id %}">
+                    View Field Report
+                </a>
+                {% elif i.application_status == 5 %}
+                <a href="{% url 'Krishibhavan:AddSubsidyAmt' i.id %}">Add Subsidy Amount</a>
+
+                {% elif i.application_status == 6 %}
+                Subsidy Approved
+                {% elif i.application_status == 7 %}
+                Subsidy Claimed
+                {% endif %}
+            </td>
+            <td><a href="{% url 'Krishibhavan:ApplicationReview' i.id %}">View Details</a></td>
+
+
+
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Farmer:HomePage' %}">Home Page</a>
+
+
+</body>
+
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location.href = "{% url 'Krishibhavan:ViewFarmerApplications' %}"
+</script>
+{% endif %}

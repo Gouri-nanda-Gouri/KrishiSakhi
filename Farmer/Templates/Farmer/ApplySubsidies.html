@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Subsidies</title>
+</head>
+<body>
+
+<h2>Apply for {{ subsidy.subsidy_name }}</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <table border="1" cellpadding="10">
+
+        {% for i in documents %}
+        <tr>
+            <td>{{ i.doctype.doctype_name }}</td>
+            <td>
+                <input type="file" name="doc_{{ i.id }}" required>
+            </td>
+        </tr>
+        {% endfor %}
+
+        <tr>
+            <td colspan="2" align="center">
+                <input type="submit" value="Submit Application">
+            </td>
+        </tr>
+
+    </table>
+</form>
+
+</body>
+</html>

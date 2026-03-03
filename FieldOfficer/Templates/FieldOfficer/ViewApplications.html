@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Field Officer Applications</title>
+</head>
+
+<body>
+
+<h1 align="center">Assigned Applications</h1>
+
+<table border="2" align="center">
+
+<tr>
+<td>SLNo</td>
+<td>Farmer</td>
+<td>Service</td>
+<td>Date</td>
+<td>Status</td>
+<td>Action</td>
+</tr>
+
+{% for i in applications %}
+
+<tr>
+
+<td>{{forloop.counter}}</td>
+
+<td>{{i.farmer.farmer_name}}</td>
+
+<td>
+{% if i.subsidy %}
+Subsidy - {{i.subsidy.subsidy_name}}
+{% endif %}
+</td>
+
+<td>{{i.application_date}}</td>
+
+<td>
+
+{% if i.application_status == 3 %}
+Assigned
+
+{% elif i.application_status == 4 %}
+Visited
+
+{% elif i.application_status == 5 %}
+Insurance Recommended
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if i.application_status == 3 %}
+
+<a href="{% url 'FieldOfficer:VisitReport' i.id %}">
+Submit Visit Report
+</a>
+
+{% else %}
+
+Completed
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

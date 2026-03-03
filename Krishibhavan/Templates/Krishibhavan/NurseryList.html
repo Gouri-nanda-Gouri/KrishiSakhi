@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserList</title>
+</head>
+<body>
+    <h1 align="center">NURSERY LIST</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    
+<table border="2"><tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Email</td>
+    
+    <td>Contact</td>
+    <td>Address</td>
+    <td>Photo</td>
+    <td>Proof</td>
+    <td>DOJ</td>
+    <td>District</td>
+    <td>Place</td>
+    <td>Krishibhavan</td>
+    <td>Actions</td>
+
+
+    
+
+</tr>
+{% for i in NurseryData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.nursery_name}}</td>
+    <td>{{i.nursery_email}}</td>
+    <td>{{i.nursery_contact}}</td>
+    <td>{{i.nursery_address}}</td>
+    <td><img src="{{i.nursery_photo.url}}" width="100" alt=""></td>
+    <td>
+    <a href="{{i.nursery_proof.url}}"> View Proof</a>
+    </td>
+    <td>{{i.nursery_doj}}</td>
+    <td>{{i.krishibhavan.place.district.district_name}}</td>
+    <td>{{i.krishibhavan.place.place_name}}</td>
+    <td>{{i.krishibhavan.krishibhavan_name}}</td>
+    <td> 
+         <a href="{% url 'Krishibhavan:Accept' i.id %}">Accept</a>
+         <a href="{% url 'Krishibhavan:Reject' i.id %}">Reject</a>
+    </td>
+
+
+    
+       
+    
+{% endfor %}
+</table>  
+
+    
+</body>
+</html>

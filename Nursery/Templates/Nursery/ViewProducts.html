@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Products</title>
+</head>
+<body>
+    <h1 align="center">PRODUCTS</h1>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+    <td>SLNO</td>
+    <td>Name</td>
+    <td>Details</td>
+    <td>Photo</td>
+    <td>Price</td>
+    <td>Type</td>
+    <td>Action</td>
+
+</tr>
+{% for i in productData %}
+<tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.product_name}}</td>
+    <td>{{i.product_details}}</td>
+    <td><img src="{{i.product_photo.url}}" width="100" alt=""></td>
+    <td>{{i.product_price}}</td>
+    <td>{{i.product_type.producttype_name}}</td>
+    
+    <td>
+        <a href="{% url 'Nursery:AddStock' i.id %}">Add Stock</a>
+        
+    </tr>
+{% endfor %}
+    </table>
+
+</form>    
+</body>
+</html>

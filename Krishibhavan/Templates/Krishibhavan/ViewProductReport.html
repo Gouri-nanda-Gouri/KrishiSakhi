@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Purchase</title>
+</head>
+
+<body>
+    <h1 align="center">My Purchase</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>SLNo</td>
+            <td>Farmer Name</td>
+            <td>Product Name</td>
+            <td>Photo</td>
+            <td>Price</td>
+            <td>Product Type</td>
+            <td>Quantity</td>
+            <td>Actions</td>
+        </tr>
+        {% for i in requestData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.farmer.farmer_name}} </td>
+            <td>{{i.product.product_name}} </td>
+            <td><img src="{{i.product.product_photo.url}}" width="100" alt=""></td>
+            <td>{{i.product.product_price}}</td>
+            <td>{{i.product.product_type.producttype_name}}</td>
+            <td>{{i.productrequest_quantity}}</td>
+           <td>
+{% if i.productrequest_status == 0 %}
+    Pending
+
+{% elif i.productrequest_status == 1 %}
+    Approved
+                <a href="{% url 'Farmer:payment' i.id %}">Payment</a>
+{% elif i.productrequest_status == 3 %}
+Payment Completed
+
+
+
+{% else %}
+    Rejected
+{% endif %}
+</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Krishibhavan:HomePage' %}">Home Page</a>
+
+
+</body>
+
+</html>
+{% if msg %}
+
+<script>
+    alert('{{msg}}')
+    window.location ="{% url 'Krishibhavan:ViewProductReport' %}"
+</script>
+
+{% endif %}
+
+
+
+
+    

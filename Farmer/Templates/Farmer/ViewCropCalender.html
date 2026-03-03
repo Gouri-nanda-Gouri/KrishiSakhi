@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Calender</title>
+</head>
+<body>
+    <h1 align="center">Crop Calender</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center"><tr>
+        <td>SLNo</td>
+        <td>Crop Name</td>
+        <td>Crop Details</td>
+        <td>Crop Photo</td>
+        <td>Document</td>
+        
+    </tr>
+    {% for i in cropData %}
+    <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{i.crop.crop_name}}</td>
+        <td>{{i.crop.crop_details}}</td>
+        <td><img src="{{i.crop.crop_photo.url}}" width="100" alt=""></td>
+        <td><a href="{{i.documentary_file.url}}">View Crop Calender </a></td>
+        
+        
+
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'Farmer:HomePage' %}">Home Page</a>
+
+    
+</body>
+</html>

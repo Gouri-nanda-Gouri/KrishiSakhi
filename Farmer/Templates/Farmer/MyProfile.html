@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+</head>
+<body>
+
+    <h1 align="center">My Profile</h1>
+    <form action="" method="post">
+        {% csrf_token %}
+    <table border="2" align="center"><tr>
+        <td colspan="2" align="center">
+          <img src="{{farmerData.farmer_photo.url}}" width="100">
+        </td>
+       
+    </tr>
+    <tr>
+        <td>Name</td>
+        <td>{{farmerData.farmer_name}}</td>
+    </tr>
+    <tr>
+        <td>Email</td>
+        <td>{{farmerData.farmer_email}}</td>
+    </tr>
+    <tr>
+        <td>Contact</td>
+        <td>{{farmerData.farmer_contact}}</td>
+    </tr>
+    <tr>
+        <td>Address</td>
+        <td>{{farmerData.farmer_address}}</td>
+    </tr>
+    <tr>
+        <td>District</td>
+        <td>{{farmerData.krishibhavan.place.district.district_name}}</td>
+    </tr>
+    <tr>
+        <td>Place</td>
+        <td>{{farmerData.krishibhavan.place.place_name}}</td>
+    </tr>
+    <tr>
+        <td>Krishibhavan</td>
+        <td>{{farmerData.krishibhavan.krishibhavan_name}}</td>
+    </tr>
+    <tr>
+        <td>farmerType</td>
+        <td>{{farmerData.farmertype.farmertype_name}}</td>
+    </tr>
+    <tr>
+        <td>Document1</td>
+        <td>{{farmerData.farmertype.farmer_document1}}</td>
+    </tr>
+    <tr>
+        <td>Document2</td>
+        <td>{{farmerData.farmertype.farmer_document2}}</td>
+    </tr>
+    <tr>
+        <td>Document2</td>
+        <td>{{farmerData.farmertype.farmer_document3}}</td>
+    </tr>
+
+    <tr>
+        <td colspan="2" align="center">
+            <a href="{% url 'Farmer:EditProfile' %}" >Edit Profile</a>|
+            <a href="{% url 'Farmer:ChangePassword' %}" >Change Password</a>
+            
+            
+        </td>
+        
+    </tr></table>
+  </form> 
+  
+  <a href="{% url 'Farmer:HomePage' %}">Home Page</a>
+
+</body>
+</html>

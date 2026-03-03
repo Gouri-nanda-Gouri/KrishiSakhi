@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Request</title>
+</head>
+
+<body>
+    <h1 align="center">My Request</h1>
+    <form action="" method="post"></form>
+    {% csrf_token %}
+    <table border="2" align="center">
+        <tr>
+            <td>SLNo</td>
+            <td>Details</td>
+            <td>Type</td>
+            <td>Address</td>
+            <td>Krishibhavan</td>
+            <td>Request Date</td>
+            <td>Status</td>
+        </tr>
+        {% for i in requestData %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.request_details}}</td>
+            <td>{{i.requesttype.requesttype_name}}</td>
+            <td>{{i.request_address}}</td>
+            <td>{{i.krishibhavan.krishibhavan_name}}</td>
+            <td>{{i.request_date}}</td>
+
+            <td>
+                {% if i.request_status == 0 %}
+                Pending
+                {% elif i.request_status == 1 %}
+                Accepted
+                {% elif i.request_status == 2 %}
+                Rejected
+                {% endif %}
+
+
+            </td>
+</tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'Farmer:HomePage' %}">Home Page</a>
+
+
+</body>
+
+</html>
+
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Farmer:MyRequest' %}"
+</script>
+{% endif %}

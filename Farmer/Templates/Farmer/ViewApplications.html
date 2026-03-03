@@ -1,0 +1,192 @@
+{% extends 'Farmer/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html> 
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Applications</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f8f4;
+        }
+
+        .page-title {
+            margin-top: 50px;
+            font-weight: 600;
+            color: #1b5e20;
+            letter-spacing: 1px;
+        }
+
+        .table-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            margin-top: 35px;
+            border-top: 5px solid #2e7d32;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        th {
+            background-color: #2e7d32;
+            color: white;
+            text-align: center;
+        }
+
+        td {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        a {
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .action-btn {
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .home-btn {
+            margin-top: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .table-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 align="center" class="page-title">MY APPLICATIONS</h2>
+
+    <div class="container">
+        <div class="table-card">
+
+            <form action="" method="post"></form>
+            {% csrf_token %}
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>SLNo</th>
+                            <th>Service Type</th>
+                            <th>Service Name</th>
+                            <th>Application Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for i in applyData %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+
+                            <td>
+                                {% if i.certificate %}
+                                Certificate
+                                {% elif i.subsidy %}
+                                Subsidy
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if i.certificate %}
+                                {{ i.certificate.certificate_name }}
+                                {% elif i.subsidy %}
+                                {{ i.subsidy.subsidy_name }}
+                                {% endif %}
+                            </td>
+
+                            <td>{{i.application_date}}</td>
+
+                            <td>
+                                {% if i.application_status == 0 %}
+                                Pending
+                                {% elif i.application_status == 1 %}
+                                Accepted
+                                {% elif i.application_status == 2 %}
+                                Rejected
+                                {% elif i.application_status == 3 %}
+                                Assigned to Field Officer
+                                {% elif i.application_status == 4 %}
+                                Field Visit Completed
+                                {% elif i.application_status == 5 %}
+                                <a href="{% url 'Farmer:ViewReport' i.id %}" class="action-btn btn btn-outline-primary btn-sm">
+                                    View Field Report
+                                </a>
+                                {% elif i.application_status == 6 %}
+                                Amount Approved
+                                <a href="{% url 'Farmer:ViewSubsidyAmt' i.id %}" class="action-btn btn btn-outline-info btn-sm mt-1">
+                                    View Subsidy Amount
+                                </a>
+                                <br>
+                                <a href="{% url 'Farmer:ClaimSubsidy' i.id %}" class="action-btn btn btn-success btn-sm mt-1">
+                                    Claim Subsidy
+                                </a>
+                                {% elif i.application_status == 7 %}
+                                Subsidy Claimed
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'Krishibhavan:ApplicationReview' i.id %}" class="action-btn btn btn-outline-secondary btn-sm">
+                                    View Details
+                                </a>
+
+                                {% if i.application_status == 1 %}
+                                <br><br>
+                                <a href="{% url 'Krishibhavan:download_certificate' i.id %}" class="action-btn btn btn-outline-success btn-sm">
+                                    Download Certificate (PDF)
+                                </a>
+                                {% endif %}
+                            </td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+        <div class="text-center home-btn">
+            <a href="{% url 'Farmer:HomePage' %}" class="btn btn-outline-success">
+                ⬅ Back to Home Page
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+    window.location.href = "{% url 'Farmer:ViewApplications' %}";
+
+</script>
+{% endif %}
+{% endblock content %}
